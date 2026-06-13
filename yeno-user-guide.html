@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YeNo — User Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --bg: #fafafa;
+      --surface: #fff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --muted: #64748b;
+      --green: #288944;
+      --green-soft: #ecfdf3;
+      --green-border: rgba(40, 137, 68, .22);
+      --green-nav: rgba(40, 137, 68, .35);
+      --pink: #e15697;
+      --pink-soft: #fdf2f6;
+      --header-bg: rgba(250, 250, 250, .92);
+      --input-bg: #f1f5f9;
+      --table-head: #f8fafc;
+      --shadow: rgba(15, 23, 42, .06);
+      --shadow-hover: rgba(15, 23, 42, .1);
+      --logo-src: url('yeno-logo.svg');
+      --nav-w: 196px;
+      --content: 680px;
+      --ease: cubic-bezier(.25,.1,.25,1);
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #151f32;
+      --border: #2a3648;
+      --text: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --muted: #64748b;
+      --green: #3ecf6a;
+      --green-soft: rgba(62, 207, 106, .12);
+      --green-border: rgba(62, 207, 106, .28);
+      --green-nav: rgba(62, 207, 106, .35);
+      --pink: #f472b6;
+      --pink-soft: rgba(244, 114, 182, .12);
+      --header-bg: rgba(11, 17, 32, .94);
+      --input-bg: #1e293b;
+      --table-head: #1a2438;
+      --shadow: rgba(0, 0, 0, .25);
+      --shadow-hover: rgba(0, 0, 0, .4);
+      --logo-src: url('yeno-logo-white.svg');
+      color-scheme: dark;
+    }
+
+    .yeno-brand { color: var(--green); font-weight: 700; }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .2s var(--ease), color .2s var(--ease);
+    }
+
+    /* ── Site header ── */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      height: 52px;
+      border-bottom: 1px solid var(--border);
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+    }
+    .site-header-inner {
+      max-width: calc(var(--nav-w) + var(--content) + 96px);
+      margin: 0 auto; padding: 0 24px;
+      height: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .site-header a.logo img { height: 20px; display: block; }
+    .site-header-meta { display: flex; align-items: center; gap: 12px; }
+    .site-header-meta span { font-size: 13px; color: var(--muted); }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color .15s var(--ease), border-color .15s var(--ease), background .15s var(--ease);
+    }
+    .theme-toggle:hover { color: var(--green); border-color: var(--green-nav); }
+    .theme-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .theme-toggle .icon-sun { display: none; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+    [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    .start-trading-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      padding: 12px 22px;
+      background: #00FF66;
+      color: #000;
+      border: none;
+      border-radius: 0;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: none;
+      transition: background .15s var(--ease), transform .15s var(--ease);
+    }
+    .start-trading-btn:hover {
+      background: #02461d;
+      transform: translateY(-1px);
+    }
+    [data-theme="dark"] .start-trading-btn {
+      background: #00FF66;
+      color: #000;
+    }
+    [data-theme="dark"] .start-trading-btn:hover { background: #caff6a; }
+    .start-trading-btn--header { padding: 10px 14px; font-size: 11px; letter-spacing: 0.05em; }
+    .start-trading-btn__arrow { display: none; }
+
+    /* ── Doc shell: sidebar + content ── */
+    .doc-shell {
+      max-width: calc(var(--nav-w) + var(--content) + 96px);
+      margin: 0 auto;
+      padding: 40px 24px 96px;
+      display: grid;
+      grid-template-columns: var(--nav-w) minmax(0, var(--content));
+      gap: 56px;
+      align-items: start;
+    }
+    /* ── Mobile section nav (replaces sidebar) ── */
+    .mobile-nav { display: none; }
+    .mobile-nav-scroll {
+      display: flex; gap: 8px; padding: 10px 16px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .mobile-nav-scroll::-webkit-scrollbar { display: none; }
+    .mobile-nav a {
+      flex-shrink: 0; padding: 8px 14px;
+      font-size: 13px; font-weight: 500;
+      color: var(--text-secondary); text-decoration: none;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); white-space: nowrap;
+      transition: background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+    }
+    .mobile-nav a.is-active {
+      background: var(--green-soft); border-color: var(--green-nav); color: var(--green); font-weight: 600;
+    }
+
+    @media (max-width: 860px) {
+      html { overflow-x: clip; }
+      .doc-shell { grid-template-columns: 1fr; gap: 0; padding: 12px 14px 48px; }
+      .doc-nav { display: none; }
+      .mobile-nav {
+        display: block; position: sticky; top: 52px; z-index: 40;
+        background: var(--header-bg); backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+      .mobile-nav-scroll { padding: 6px 10px; gap: 6px; }
+      .mobile-nav a { padding: 6px 11px; font-size: 12px; }
+      .doc-section { scroll-margin-top: 108px; }
+      .section-head { scroll-margin-top: 108px; }
+      .site-header-inner { padding: 0 12px; gap: 8px; }
+      .site-header-meta { gap: 8px; }
+      .site-header-meta span { display: none; }
+      .start-trading-btn--header { padding: 9px 10px; font-size: 10px; letter-spacing: 0.04em; }
+      .theme-toggle { width: 34px; height: 34px; flex-shrink: 0; }
+    }
+
+    @media (max-width: 480px) {
+      body { font-size: 15px; line-height: 1.6; }
+      .doc-shell { padding: 10px 12px 40px; }
+      .section-head__title { font-size: 1.2rem; }
+      .section-tagline { font-size: 0.88rem; }
+      .btn-text-long { display: none; }
+      .btn-text-short { display: inline; }
+      .amount-big { font-size: 36px; }
+    }
+
+    .doc-main { min-width: 0; }
+    .doc-nav {
+      position: sticky; top: 72px;
+      font-size: 13px;
+    }
+    .doc-nav-label {
+      font-size: 11px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: .06em; color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .doc-nav ul { list-style: none; }
+    .doc-nav li { margin-bottom: 2px; }
+    .doc-nav a {
+      display: block; padding: 5px 0 5px 10px;
+      color: var(--text-secondary); text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: color .15s var(--ease), border-color .15s var(--ease);
+    }
+    .doc-nav a:hover { color: var(--text); }
+    .doc-nav a.is-active {
+      color: var(--text); font-weight: 500;
+      border-left-color: var(--green);
+    }
+    .doc-nav .nav-group {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Typography ── */
+    .doc-hero { margin-bottom: 48px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+
+    /* ── TV frame (hero video) ── */
+    .tv-sign {
+      max-width: min(100%, 680px);
+      margin: 0 auto 32px;
+    }
+    .tv-tag {
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto 18px;
+      padding: 0;
+      font-size: clamp(26px, 4.2vw, 40px);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      line-height: 1.2;
+      color: var(--text);
+      text-align: center;
+    }
+    .tv-tag-inner {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+    }
+    .tv-tag-ghost {
+      visibility: hidden;
+      white-space: nowrap;
+    }
+    .tv-tag-live {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .tv-tag-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.92em;
+      margin-left: 3px;
+      background: var(--green);
+      vertical-align: baseline;
+      animation: tv-cursor-blink 1s step-end infinite;
+    }
+    .tv-tag-cursor.is-done {
+      animation: tv-cursor-blink 1.1s step-end infinite;
+    }
+    @keyframes tv-cursor-blink {
+      50% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tv-tag-cursor { display: none; }
+    }
+    @media (max-width: 520px) {
+      .tv-tag { font-size: clamp(22px, 6vw, 30px); margin-bottom: 10px; }
+      .tv-tag-inner { display: block; width: 100%; }
+      .tv-tag-ghost { display: none; }
+      .tv-tag-live {
+        position: relative;
+        inset: auto;
+        display: block;
+        white-space: normal;
+        text-align: center;
+      }
+    }
+    .tv-bezel {
+      background: linear-gradient(180deg, #2d3748 0%, #1a202c 100%);
+      border-radius: 16px;
+      padding: 16px 16px 12px;
+      box-shadow:
+        0 16px 48px rgba(15, 23, 42, .14),
+        inset 0 1px 0 rgba(255, 255, 255, .08);
+    }
+    .tv-screen {
+      border-radius: 6px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .5);
+    }
+    .tv-screen video {
+      width: 100%;
+      height: auto;
+      display: block;
+      vertical-align: middle;
+    }
+    .tv-chin {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 14px;
+      margin-top: 10px;
+    }
+    .tv-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #288944;
+      box-shadow: 0 0 6px rgba(40, 137, 68, .6);
+    }
+    .tv-stand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .tv-neck {
+      width: 72px;
+      height: 32px;
+      background: linear-gradient(180deg, #374151, #1f2937);
+      clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+    }
+    .tv-base {
+      width: 160px;
+      height: 10px;
+      margin-top: -1px;
+      background: linear-gradient(180deg, #374151, #111827);
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, .12);
+    }
+
+    /* ── iPhone frame (screenshots) ── */
+    .screen {
+      position: relative;
+      width: 260px;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 11px;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border-radius: 36px;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, .07),
+        0 14px 36px rgba(15, 23, 42, .14),
+        inset 0 1px 0 rgba(255, 255, 255, .06);
+    }
+    .screen::before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 20px;
+      background: #000;
+      border-radius: 99px;
+      z-index: 2;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04);
+    }
+    .screen::after {
+      content: '';
+      position: absolute;
+      right: -2px;
+      top: 108px;
+      width: 3px;
+      height: 52px;
+      background: #334155;
+      border-radius: 0 2px 2px 0;
+      box-shadow: 0 58px 0 #334155;
+    }
+    .screen-viewport {
+      width: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .screen img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0;
+    }
+    .screen-cap {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      text-align: center;
+      width: 260px;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .screen-cap strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .doc-section {
+      scroll-margin-top: 68px;
+      padding-top: 32px;
+      margin-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+    .doc-section:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+
+    .section-head {
+      scroll-margin-top: 68px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0;
+      line-height: 1.4;
+    }
+    .section-head--sub {
+      margin-top: 40px;
+      margin-bottom: 24px;
+    }
+    .section-head--first { margin-top: 0; }
+    .section-head__title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.3;
+      margin: 0;
+      flex-shrink: 0;
+    }
+    .section-tagline {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin: 0;
+      flex: 1 1 12rem;
+      min-width: 0;
+    }
+    .section-tagline::before {
+      content: '—';
+      margin: 0 12px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .prose { color: var(--text-secondary); }
+    .prose p { margin-bottom: 12px; }
+    .prose ul, .prose ol { margin: 12px 0 16px 1.15em; }
+    .prose li { margin-bottom: 6px; }
+    .prose li strong { color: var(--text); font-weight: 500; }
+    .prose a { color: var(--green); font-weight: 500; text-decoration: none; }
+    .prose a:hover { text-decoration: underline; }
+
+    /* ── Layout: text + screenshot (alternating sides) ── */
+    .block-row {
+      display: grid; gap: 24px; align-items: start;
+      margin: 14px 0;
+    }
+    /* Image left, content right */
+    .block-row--img-left { grid-template-columns: 260px minmax(0, 1fr); }
+    /* Content left, image right */
+    .block-row--img-right { grid-template-columns: minmax(0, 1fr) 260px; }
+    .block-row--img-left .screen-col { justify-self: start; }
+    .block-row--img-right .screen-col { justify-self: end; }
+    .screen-col { width: 260px; max-width: 100%; }
+    /* ── Content cards & tips ── */
+    .content-block {
+      margin-top: 16px; padding: 16px 18px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    }
+    .content-block .steps-compact { margin-top: 4px; }
+    .tip-box {
+      margin-top: 16px; padding: 14px 16px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: 10px; font-size: 14px; color: var(--text-secondary); line-height: 1.55;
+    }
+    .tip-box strong { color: var(--green); font-weight: 600; }
+    .quick-facts {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 8px;
+      margin: 16px 0 4px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .quick-facts::-webkit-scrollbar { display: none; }
+    .quick-fact {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 10px 10px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      text-align: center;
+      white-space: normal;
+    }
+    .quick-fact strong { color: var(--green); font-weight: 600; display: block; margin-bottom: 2px; }
+
+    /* ── Aside (replaces colored callouts) ── */
+    .aside {
+      margin-top: 20px; padding: 14px 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; font-size: 14px; color: var(--text-secondary);
+    }
+
+    /* ── Steps (compact, no heavy numbered badges) ── */
+    .steps-compact { list-style: none; counter-reset: step; margin-top: 8px; }
+    .steps-compact li {
+      counter-increment: step;
+      padding: 9px 0; border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: 22px 1fr; gap: 10px;
+    }
+    .steps-compact li:last-child { border-bottom: none; }
+    .steps-compact li::before {
+      content: counter(step);
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      padding-top: 2px;
+    }
+    .steps-compact li > div > strong:first-child { display: block; font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .steps-compact span { font-size: 14px; color: var(--text-secondary); }
+    .steps-compact span strong { display: inline; font-size: inherit; font-weight: 600; color: var(--text); }
+    .block-row .steps-compact,
+    .prose > .steps-compact:first-child { margin-top: 0; }
+
+    /* ── Trade demo (kept — real product interaction) ── */
+    .hidden { display: none !important; }
+    .trade-block { margin-top: 8px; }
+    .trade-block .block-row--img-right { grid-template-columns: minmax(0, 1fr) 260px; }
+
+    .panel-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+    }
+    .trade-demo-header { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    .lm-pill {
+      display: flex; background: var(--input-bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 3px; gap: 3px; margin-bottom: 10px;
+    }
+    .lm-tab {
+      flex: 1; border: none; background: transparent; border-radius: 7px;
+      padding: 7px 16px; font: 500 13px/1 'DM Sans', sans-serif;
+      color: var(--muted); cursor: pointer; transition: background .12s, color .12s;
+    }
+    .lm-on { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(15,23,42,.06); }
+    .yn-toggle { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--border); border-radius: 10px; background: var(--input-bg); }
+    .yn-tab {
+      flex: 1; padding: 9px; border: 1px solid transparent; border-radius: 7px;
+      font: 600 13px/1 'DM Sans', sans-serif; background: transparent;
+      color: var(--muted); cursor: pointer; transition: all .12s;
+    }
+    .yn-yes-tab.yn-on { background: var(--green-soft); color: var(--green); border-color: rgba(40,137,68,.2); }
+    .yn-no-tab.yn-on { background: var(--pink-soft); color: var(--pink); border-color: rgba(225,86,151,.2); }
+    .lf-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid var(--border); }
+    .lf-label { font-size: 14px; font-weight: 500; }
+    .stepper { display: flex; align-items: center; background: var(--input-bg); border-radius: 8px; overflow: hidden; }
+    .step-btn { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 16px; }
+    .step-val { padding: 0 12px; font-size: 14px; font-weight: 600; }
+    .amount-big { text-align: center; padding: 20px 16px 4px; font-size: 44px; font-weight: 700; letter-spacing: -.03em; }
+    .shares-sub { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .track { margin: 0 16px 4px; height: 4px; background: var(--border); border-radius: 99px; position: relative; }
+    .track-fill { position: absolute; inset: 0 auto 0 0; width: 88%; background: var(--text); border-radius: 99px; }
+    .track-thumb { position: absolute; right: 12%; top: 50%; transform: translate(50%,-50%); width: 16px; height: 16px; background: var(--surface); border-radius: 50%; box-shadow: 0 1px 3px var(--shadow); }
+    .track-range { display: flex; justify-content: space-between; padding: 4px 16px 12px; font-size: 12px; color: var(--muted); }
+    .quick-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; padding: 0 16px 12px; }
+    .q-btn { background: var(--input-bg); border-radius: 8px; padding: 8px; text-align: center; font-size: 13px; font-weight: 600; }
+    .win-row { margin: 0 16px 12px; padding: 10px 14px; background: var(--green-soft); border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .win-lbl { font-size: 13px; font-weight: 500; }
+    .win-val { font-size: 16px; font-weight: 700; color: var(--green); }
+    .win-badge { background: var(--green); color: #fff; font-size: 10px; font-weight: 700; border-radius: 4px; padding: 2px 6px; margin-left: 4px; }
+    .buy-btn { margin: 0 16px 8px; padding: 13px; border-radius: 10px; text-align: center; font-size: 15px; font-weight: 700; }
+    .buy-yes { background: var(--green-soft); color: var(--green); }
+    .buy-no { background: var(--pink-soft); color: var(--pink); }
+    .fee-line { text-align: center; font-size: 11px; color: var(--muted); padding: 0 16px 14px; }
+    .trade-notes { margin-top: 16px; font-size: 14px; color: var(--text-secondary); }
+    .trade-notes p { margin-bottom: 8px; }
+    .trade-screenshot { transition: opacity .15s var(--ease); }
+    .trade-screenshot.is-fading { opacity: 0; }
+
+    /* ── Compare table (minimal) ── */
+    .tbl-wrap { overflow-x: auto; margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 360px; }
+    table.cmp th, table.cmp td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    table.cmp th { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--table-head); }
+    table.cmp td:first-child { font-weight: 500; color: var(--text-secondary); width: 110px; }
+    table.cmp tr:last-child td { border-bottom: none; }
+    .cmp-col-active { background: var(--green-soft) !important; }
+    .cmp-col-active-market { background: var(--pink-soft) !important; }
+
+    /* ── Subtle enter animation (one pattern only) ── */
+    @media (prefers-reduced-motion: no-preference) {
+      .enter { opacity: 0; transform: translateY(10px); transition: opacity .4s var(--ease), transform .4s var(--ease); }
+      .enter.is-in { opacity: 1; transform: none; }
+    }
+
+    /* ── Footer ── */
+    footer { border-top: 1px solid var(--border); background: var(--bg); margin-top: 64px; }
+    .footer-upper { padding: 40px 24px 36px; background: var(--bg); }
+    .footer-upper-inner {
+      max-width: calc(var(--nav-w) + var(--content) + 96px); margin: 0 auto;
+      display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.2fr; gap: 32px 40px;
+    }
+    .footer-brand { display: flex; flex-direction: column; align-items: flex-start; }
+    .footer-brand img.yeno-logo { height: 24px; }
+    .footer-kgen { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 11px; color: var(--muted); }
+    .footer-kgen img { height: 14px; }
+    .footer-col h3 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px; }
+    .footer-links { display: flex; flex-direction: column; gap: 7px; }
+    .footer-links a { font-size: 14px; color: var(--text-secondary); text-decoration: none; }
+    .footer-links a:hover { color: var(--green); }
+    .footer-social-row { display: flex; gap: 10px; }
+    .footer-social-row a {
+      width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; color: var(--muted);
+      text-decoration: none; transition: border-color .12s, color .12s; background: var(--surface);
+    }
+    .footer-social-row a:hover { color: var(--green); border-color: var(--green-nav); }
+    .footer-social-row svg { width: 17px; height: 17px; fill: currentColor; }
+    .footer-built { display: flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+    .footer-built img { height: 15px; }
+    .footer-built strong { color: var(--text); font-weight: 600; }
+
+    @media (max-width: 860px) {
+      /* Mobile layout — loaded last so it overrides desktop spacing above */
+      body { overflow-x: clip; }
+      .hide-mobile { display: none !important; }
+      .enter { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+      .doc-hero { margin-bottom: 12px !important; padding-bottom: 12px !important; }
+      .tv-sign { margin-bottom: 8px !important; }
+      .tv-tag { margin-bottom: 8px !important; }
+      .tv-bezel { padding: 8px; border-radius: 12px; }
+
+      .doc-section {
+        padding-top: 18px !important;
+        margin-top: 0 !important;
+      }
+      .doc-section:first-of-type { padding-top: 0 !important; }
+      .doc-section + .doc-section { margin-top: 0 !important; }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin-bottom: 8px !important;
+      }
+      .section-head--sub {
+        margin-top: 10px !important;
+        margin-bottom: 6px !important;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .section-head--sub.section-head--first {
+        margin-top: 0 !important;
+        padding-top: 0;
+        border-top: none;
+      }
+      .section-head__title {
+        display: block;
+        font-size: 1.25rem;
+        line-height: 1.3;
+        white-space: normal;
+      }
+      .section-tagline {
+        display: block;
+        font-size: 0.94rem;
+        line-height: 1.45;
+        max-width: none;
+      }
+      .section-tagline::before { display: none; }
+
+      /* Section groups: heading → screenshot → steps */
+      .stack-tight {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin-bottom: 0;
+      }
+      .stack-tight > .section-head { margin-bottom: 8px !important; }
+      .stack-tight > .section-head--sub {
+        margin-top: 0 !important;
+        margin-bottom: 8px !important;
+        border-top: none;
+        padding-top: 0;
+      }
+      .stack-tight > .quick-facts { margin: 0 0 8px !important; }
+      .stack-tight > .trade-block { margin: 0 !important; }
+      .stack-tight > .prose { margin: 0 !important; }
+      .stack-tight > .block-row { margin: 0 !important; }
+      .stack-tight > .tbl-wrap { margin-top: 10px !important; }
+      .doc-section > .stack-tight + .stack-tight {
+        margin-top: 0;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+      }
+
+      .quick-facts {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 8px;
+        margin: 0 0 8px !important;
+      }
+      .quick-fact { padding: 10px 6px; font-size: 11px; }
+      .quick-fact strong { font-size: 11px; margin-bottom: 4px; }
+
+      /* Grid ensures screenshot always on top (works for img-left & img-right) */
+      .block-row,
+      .block-row--img-left,
+      .block-row--img-right,
+      .trade-block .block-row--img-right {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "shot" "steps";
+        align-items: start;
+        gap: 10px !important;
+        margin: 0 !important;
+        width: 100%;
+        min-width: 0;
+      }
+      .block-row .screen-col {
+        grid-area: shot;
+        order: unset;
+        width: 100%;
+        max-width: 276px;
+        margin: 0 auto;
+        justify-self: center;
+      }
+      .block-row .prose {
+        grid-area: steps;
+        order: unset;
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin: 0 !important;
+      }
+      .block-row .prose > p,
+      .block-row .prose > .tip-box,
+      #resolution > .prose > p,
+      #orders > p.prose { display: none !important; }
+      .block-row .content-block,
+      .doc-section > .prose .content-block {
+        width: 100%;
+        margin-top: 0 !important;
+        padding: 12px 14px;
+        min-width: 0;
+      }
+      .block-row .panel-card {
+        grid-area: steps;
+        order: unset;
+        width: 100%;
+        min-width: 0;
+        margin: 0 !important;
+      }
+      .block-row .prose .content-block { margin-top: 0 !important; }
+
+      .prose p { margin-bottom: 0 !important; }
+      .steps-compact { margin-top: 0 !important; }
+      .steps-compact li { padding: 8px 0; gap: 8px; }
+      .content-block .steps-compact { margin-top: 0 !important; }
+
+      .screen {
+        width: 100%;
+        max-width: 100%;
+        padding: 9px;
+        border-radius: 32px;
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, .07),
+          0 10px 24px rgba(15, 23, 42, .12),
+          inset 0 1px 0 rgba(255, 255, 255, .06);
+      }
+      .screen::before {
+        top: 14px;
+        width: 58px;
+        height: 17px;
+      }
+      .screen::after { display: none; }
+      .screen-viewport { border-radius: 26px; background: #fff; }
+      .screen img { width: 100%; height: auto; }
+      .screen-cap {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 6px !important;
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .trade-block { margin-top: 0 !important; width: 100%; min-width: 0; }
+      .tbl-wrap {
+        margin-top: 10px !important;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+      }
+      table.cmp { font-size: 13px; min-width: 0; width: 100%; }
+      table.cmp th, table.cmp td { padding: 8px 10px; }
+
+      #resolution > .prose { margin: 0 !important; }
+
+      footer { margin-top: 28px !important; }
+      .footer-upper { padding: 32px 20px 28px; }
+      .footer-upper-inner {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+          "brand brand"
+          "company resources"
+          "social social";
+        gap: 28px 36px;
+        max-width: 360px;
+        justify-items: center;
+      }
+      .footer-brand {
+        grid-area: brand;
+        align-items: center;
+        text-align: center;
+      }
+      .footer-upper-inner > .footer-col:nth-of-type(2) {
+        grid-area: company;
+        justify-self: start;
+        align-self: start;
+        text-align: left;
+        width: 100%;
+      }
+      .footer-upper-inner > .footer-col:nth-of-type(3) {
+        grid-area: resources;
+        justify-self: start;
+        align-self: start;
+        text-align: left;
+        width: 100%;
+      }
+      .footer-social-col {
+        grid-area: social;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+      }
+      .footer-social-row { justify-content: center; }
+      .footer-built { justify-content: center; margin-top: 16px; }
+    }
+  </style>
+  <script>
+    (function () {
+      var stored = localStorage.getItem('yeno-guide-theme');
+      var dark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="https://yeno.trade/" class="logo" target="_blank" rel="noopener noreferrer">
+      <img src="yeno-logo.svg" alt="YeNo" class="theme-logo" />
+    </a>
+    <div class="site-header-meta">
+      <span>User guide</span>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a href="https://yeno.trade/" class="start-trading-btn start-trading-btn--header" target="_blank" rel="noopener noreferrer"><span class="btn-text-long">Start Trading</span><span class="btn-text-short">Trade</span></a>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" aria-label="Jump to section">
+  <div class="mobile-nav-scroll">
+    <a href="#basics">Basics</a>
+    <a href="#signup">Sign up</a>
+    <a href="#home">Home</a>
+    <a href="#deposit">Deposit</a>
+    <a href="#orders">Orders</a>
+    <a href="#first-trade">First trade</a>
+    <a href="#orderbook">Order book</a>
+    <a href="#positions">Positions</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#resolution">Resolution</a>
+  </div>
+</nav>
+
+<div class="doc-shell">
+  <aside class="doc-nav" aria-label="Guide sections">
+    <div class="doc-nav-label">Contents</div>
+    <ul>
+      <li><a href="#basics">Basics</a></li>
+      <li><a href="#signup">Sign up</a></li>
+      <li><a href="#home">Home feed</a></li>
+      <li><a href="#deposit">Deposit</a></li>
+      <li><a href="#orders">Placing orders</a></li>
+      <li><a href="#first-trade">First trade</a></li>
+      <li><a href="#orderbook">Order book</a></li>
+      <li><a href="#positions">Positions</a></li>
+    </ul>
+    <div class="nav-group">
+      <div class="doc-nav-label">Portfolio</div>
+      <ul>
+        <li><a href="#portfolio">Overview</a></li>
+        <li><a href="#portfolio-open">Open positions</a></li>
+        <li><a href="#portfolio-active">Active positions</a></li>
+        <li><a href="#portfolio-closed">Closed positions</a></li>
+        <li><a href="#portfolio-activity">Activity</a></li>
+      </ul>
+    </div>
+    <ul class="nav-group" style="border: none; padding-top: 0; margin-top: 12px;">
+      <li><a href="#resolution">Resolution</a></li>
+    </ul>
+  </aside>
+
+  <main class="doc-main">
+
+    <header class="doc-hero enter">
+      <div class="tv-sign">
+        <p class="tv-tag" aria-label="YeNo- Fastest prediction market">
+          <strong class="tv-tag-inner">
+            <span class="tv-tag-ghost" aria-hidden="true"><span class="yeno-brand">YeNo</span>- Fastest prediction market</span>
+            <span class="tv-tag-live">
+              <span class="yeno-brand" id="tv-tag-brand"></span><span id="tv-tag-text"></span><span class="tv-tag-cursor" id="tv-tag-cursor" aria-hidden="true"></span>
+            </span>
+          </strong>
+        </p>
+        <div class="tv-bezel">
+          <div class="tv-screen">
+            <video src="media/yeno.mp4" controls playsinline preload="metadata" aria-label="YeNo app walkthrough">
+              Your browser does not support embedded video.
+            </video>
+          </div>
+          <div class="tv-chin"><span class="tv-led" aria-hidden="true"></span></div>
+        </div>
+        <div class="tv-stand" aria-hidden="true">
+          <div class="tv-neck"></div>
+          <div class="tv-base"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BASICS -->
+    <section class="doc-section enter" id="basics">
+      <div class="stack-tight">
+        <div class="section-head section-head--sub section-head--first">
+          <h3 class="section-head__title">What is a prediction market?</h3>
+          <p class="section-tagline">Yes or No questions on real events — you trade against other users, not the house.</p>
+        </div>
+        <div class="quick-facts">
+          <span class="quick-fact"><strong>Peer-to-peer</strong> prices set by traders</span>
+          <span class="quick-fact"><strong>Live odds</strong> move with every trade</span>
+          <span class="quick-fact"><strong>Exit anytime</strong> sell before resolution</span>
+        </div>
+      </div>
+      <div class="prose hide-mobile">
+        <p>Each <span class="yeno-brand">YeNo</span> market is a Yes or No question about a real-world outcome — sports results, crypto prices, politics, and more. Buy the side you believe in. If you're right, your shares pay out when the market resolves. If you're wrong, they don't. You can also sell anytime before close to lock in profit or cut losses.</p>
+        <div class="content-block">
+          <ol class="steps-compact">
+            <li><div><strong>Peer pricing</strong><span>A Yes price of 56¢ means traders collectively think there's roughly a 56% chance — set by the order book, not by <span class="yeno-brand">YeNo</span>.</span></div></li>
+            <li><div><strong>Order book matching</strong><span>Your buy sits until someone sells the other side (or vice versa). Limit orders wait; market orders fill at the best available price.</span></div></li>
+            <li><div><strong>Automatic payout</strong><span>When a market resolves, winnings land in your wallet — no manual claim step.</span></div></li>
+          </ol>
+        </div>
+        <div class="tip-box hide-mobile"><strong>Good to know:</strong> You're trading against other users, not the house. Prices move as new information arrives — watch the book before you enter.</div>
+      </div>
+
+      <div class="stack-tight">
+        <div class="section-head section-head--sub" id="signup">
+          <h3 class="section-head__title">Sign up on <span class="yeno-brand">YeNo</span></h3>
+          <p class="section-tagline">Free account in seconds — embedded wallet included.</p>
+        </div>
+        <div class="block-row block-row--img-left">
+          <div class="screen-col">
+            <div class="screen"><div class="screen-viewport"><img src="screens/feature-banner.png" alt="YeNo login and sign up screen" loading="lazy" /></div></div>
+            <p class="screen-cap"><strong>Sign up</strong> — login or create account</p>
+          </div>
+          <div class="prose">
+            <p class="hide-mobile">Create a free account in under a minute. <span class="yeno-brand">YeNo</span> sets up an embedded wallet for you — no seed phrase to write down. Fund it when you're ready to trade.</p>
+            <div class="content-block">
+              <ol class="steps-compact">
+                <li><div><strong>Open Sign In</strong><span>Tap the button in the header, or try to place a trade — the login modal appears automatically.</span></div></li>
+                <li><div><strong>Pick a method</strong><span>Google, email, X (Twitter), Phantom, MetaMask, Coinbase Wallet, Rabby, or WalletConnect.</span></div></li>
+                <li><div><strong>Start browsing</strong><span>Explore markets immediately. Add USDC when you're ready (<a href="#deposit">Deposit</a>).</span></div></li>
+              </ol>
+            </div>
+            <div class="tip-box hide-mobile"><strong>Tip:</strong> Social login is fastest for new users. Crypto wallet login links an existing wallet instead of creating an embedded one.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOME -->
+    <section class="doc-section enter" id="home">
+      <div class="stack-tight">
+      <div class="section-head">
+        <h2 class="section-head__title">Home feed</h2>
+        <p class="section-tagline">Find markets — tap any card to trade.</p>
+      </div>
+
+      <div class="block-row block-row--img-right">
+        <div class="prose">
+          <p class="hide-mobile">The home feed is your starting point — scroll categories, spot live events, and tap any card to open the market page and trade.</p>
+          <div class="content-block">
+            <ol class="steps-compact">
+              <li><div><strong>Filter by category</strong><span>Trending, FIFA, Crypto, Football, and more. Markets with a <strong>LIVE</strong> badge are in progress right now.</span></div></li>
+              <li><div><strong>Read the card</strong><span>Yes and No prices show current odds. Payout previews (e.g. $100 → $179) help you gauge upside before you tap in.</span></div></li>
+              <li><div><strong>Use the bottom bar</strong><span><strong>Home</strong> for discovery, <strong>Live</strong> for in-play events, <strong>Up/Down</strong> for short-term markets, <strong>Portfolio</strong> for your positions.</span></div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="screen-col">
+          <div class="screen"><div class="screen-viewport"><img src="screens/home2.png" alt="Home feed" loading="lazy" /></div></div>
+          <p class="screen-cap"><strong>Home</strong> — categories, trending banner, Yes/No prices</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- DEPOSIT -->
+    <section class="doc-section enter" id="deposit">
+      <div class="stack-tight">
+      <div class="section-head">
+        <h2 class="section-head__title">Deposit</h2>
+        <p class="section-tagline">Fund your account — $5 minimum.</p>
+      </div>
+      <div class="block-row block-row--img-left">
+        <div class="screen-col">
+          <div class="screen"><div class="screen-viewport"><img src="screens/deposit-modal.png" alt="YeNo deposit method picker" loading="lazy" /></div></div>
+          <p class="screen-cap"><strong>Deposit</strong> — three ways to add USDC</p>
+        </div>
+        <div class="prose">
+          <p class="hide-mobile">Trading runs on USDC. The minimum deposit is <strong>$5</strong>. Your balance shows in the header once funds arrive — usually within a minute for on-chain transfers.</p>
+          <div class="content-block">
+            <ol class="steps-compact">
+              <li><div><strong>Open deposit</strong><span>Tap your balance in the header, or go to Profile → Deposit.</span></div></li>
+              <li><div><strong>Choose a method</strong><span><strong>Card</strong> — buy USDC with fiat. <strong>Crypto transfer</strong> — scan QR or copy address. <strong>Connect wallet</strong> — send from Phantom, MetaMask, etc.</span></div></li>
+              <li><div><strong>Start trading</strong><span>USDC lands in your YeNo wallet. Cross-chain deposits from Base, Ethereum, Polygon, Arbitrum, and BSC are also supported.</span></div></li>
+            </ol>
+          </div>
+          <div class="tip-box hide-mobile"><strong>Tip:</strong> Keep a little extra USDC in your wallet so you're ready to place orders without depositing mid-trade.</div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section class="doc-section enter" id="orders">
+      <div class="stack-tight">
+      <div class="section-head">
+        <h2 class="section-head__title">Placing orders</h2>
+        <p class="section-tagline">Limit sets your price — Market fills instantly.</p>
+      </div>
+      <p class="prose" style="margin-bottom: 8px;">Every market page has a trade panel on the right (bottom on mobile). Toggle <strong>Limit</strong> or <strong>Market</strong> at the top, pick Yes or No, then submit. Try the demo below — it mirrors the real app.</p>
+
+      <div class="trade-block">
+        <div class="block-row block-row--img-right">
+          <div class="panel-card" id="trade-demo">
+            <div class="trade-demo-header">
+              <div class="lm-pill" role="tablist">
+                <button type="button" class="lm-tab lm-on" data-order="limit">Limit</button>
+                <button type="button" class="lm-tab lm-off" data-order="market">Market</button>
+              </div>
+              <div class="yn-toggle">
+                <button type="button" class="yn-tab yn-yes-tab" data-side="yes">Yes 56¢</button>
+                <button type="button" class="yn-tab yn-no-tab yn-on" data-side="no">No 50¢</button>
+              </div>
+            </div>
+            <div id="panel-limit">
+              <div class="lf-row"><span class="lf-label">Limit Price</span><div class="stepper"><div class="step-btn">−</div><div class="step-val">0.50</div><div class="step-btn">+</div></div></div>
+              <div class="lf-row" style="border-bottom:1px solid var(--border)"><span class="lf-label">Quantity</span><div class="stepper"><div class="step-btn">−</div><div class="step-val">40</div><div class="step-btn">+</div></div></div>
+              <div style="padding:10px 16px;display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid var(--border)"><span style="color:var(--muted)">You put</span><strong>$20.00</strong></div>
+              <div class="win-row"><span class="win-lbl">You Win</span><span class="win-val">$40.00 <span class="win-badge">+100%</span></span></div>
+              <div class="buy-btn buy-no">Buy No</div>
+              <div class="fee-line">Fee: $2.00 · Terms of Service apply</div>
+            </div>
+            <div id="panel-market" class="hidden">
+              <div class="amount-big">$20</div>
+              <div class="shares-sub">12 shares @ avg $0.67</div>
+              <div class="track"><div class="track-fill"></div><div class="track-thumb"></div></div>
+              <div class="track-range"><span>$2</span><span>$22 max</span></div>
+              <div class="quick-row"><div class="q-btn">$2</div><div class="q-btn">$20</div><div class="q-btn">Max</div></div>
+              <div class="win-row"><span class="win-lbl">You Win</span><span class="win-val">$12.00 <span class="win-badge">+50%</span></span></div>
+              <div class="buy-btn buy-no">Buy No</div>
+              <div class="fee-line">Fee: $0.40 · Terms of Service apply</div>
+            </div>
+          </div>
+          <div class="screen-col">
+            <div class="screen"><div class="screen-viewport"><img id="trade-screenshot" class="trade-screenshot" src="screens/trade-limit.png" alt="Limit order in app" loading="lazy" /></div></div>
+            <p class="screen-cap" id="trade-caption"><strong>Limit</strong> — price and quantity</p>
+          </div>
+        </div>
+
+        <div class="trade-notes hide-mobile" id="info-limit">
+          <p><strong>Limit orders</strong> let you set an exact price and share count. Your order rests in the book until someone matches it — or you cancel. Best when you want a specific entry and don't need instant fill.</p>
+        </div>
+        <div class="trade-notes hide-mobile hidden" id="info-market">
+          <p><strong>Market orders</strong> take the best available price right now. Enter a dollar amount, slide to adjust size, and submit — fills typically happen in seconds. Best when speed matters more than an exact price.</p>
+        </div>
+      </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="cmp">
+          <thead><tr><th></th><th class="cmp-col-limit cmp-col-active" id="cmp-h-limit">Limit</th><th class="cmp-col-market" id="cmp-h-market">Market</th></tr></thead>
+          <tbody>
+            <tr><td>Input</td><td class="cmp-col-limit">Price + shares</td><td class="cmp-col-market">Dollar amount</td></tr>
+            <tr><td>Speed</td><td class="cmp-col-limit">When matched</td><td class="cmp-col-market">Seconds</td></tr>
+            <tr><td>Cancel</td><td class="cmp-col-limit">Yes, until filled</td><td class="cmp-col-market">No</td></tr>
+            <tr><td>Best for</td><td class="cmp-col-limit">Specific entry price</td><td class="cmp-col-market">Getting in now</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FIRST TRADE -->
+    <section class="doc-section enter" id="first-trade">
+      <div class="stack-tight">
+      <div class="section-head">
+        <h2 class="section-head__title">First trade</h2>
+        <p class="section-tagline">Open a market, pick a side, submit — you’re in.</p>
+      </div>
+      <div class="block-row block-row--img-left">
+        <div class="screen-col">
+          <div class="screen"><div class="screen-viewport screen-viewport--zoom-5"><img src="screens/trade-success.png" alt="Trade placed successfully confirmation" loading="lazy" /></div></div>
+          <p class="screen-cap"><strong>Success</strong> — trade placed, tap View portfolio</p>
+        </div>
+        <div class="prose">
+          <p class="hide-mobile">After you submit, a confirmation sheet slides up — green checkmark, success message, and a shortcut to Portfolio. Market orders usually show this within seconds; limits appear once matched.</p>
+          <div class="content-block">
+            <ol class="steps-compact">
+              <li><div><strong>Pick a market</strong><span>From the home feed, Live tab, or search. Read the question and check Yes/No prices on the card.</span></div></li>
+              <li><div><strong>Choose side + size</strong><span>Toggle Yes or No, then Limit (price + shares) or Market (dollar amount). Min $4, max $50 per order.</span></div></li>
+              <li><div><strong>Submit &amp; confirm</strong><span>See <strong>Trade placed successfully!</strong> — matched shares go to Portfolio → Active positions; resting limits to Open positions.</span></div></li>
+            </ol>
+          </div>
+          <div class="tip-box hide-mobile"><strong>Tip:</strong> Tap <strong>View portfolio</strong> on the success sheet to jump straight to your new position.</div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ORDER BOOK -->
+    <section class="doc-section enter" id="orderbook">
+      <div class="stack-tight">
+      <div class="section-head">
+        <h2 class="section-head__title">Order book</h2>
+        <p class="section-tagline">See depth and settlement rules on each market page.</p>
+      </div>
+      <div class="block-row block-row--img-right">
+        <div class="prose">
+          <p class="hide-mobile">Every market page includes a live order book and a Resolution tab. Use the book to gauge liquidity before you trade — thick depth at your price means faster fills.</p>
+          <div class="content-block">
+            <ol class="steps-compact">
+              <li><div><strong>Bids &amp; asks</strong><span>Green bids (buyers) and pink asks (sellers) with size bars showing how much is resting at each price level.</span></div></li>
+              <li><div><strong>Over / Under toggle</strong><span>On sports and totals markets, switch between outcome views without leaving the page.</span></div></li>
+              <li><div><strong>Quick trade buttons</strong><span>Buy Yes or No at the best available price from the bottom of the book — same as a small market order.</span></div></li>
+            </ol>
+          </div>
+          <div class="tip-box hide-mobile"><strong>Tip:</strong> Check the Resolution tab for the exact settlement source (e.g. official league data) before you enter a position.</div>
+        </div>
+        <div class="screen-col">
+          <div class="screen"><div class="screen-viewport"><img src="screens/market-orderbook.png" alt="Order book with bid and ask depth" loading="lazy" /></div></div>
+          <p class="screen-cap"><strong>Order book</strong> — bids, asks, and Resolution tab</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- POSITIONS -->
+    <section class="doc-section enter" id="positions">
+      <div class="stack-tight">
+      <div class="section-head">
+        <h2 class="section-head__title">Positions (inside a market)</h2>
+        <p class="section-tagline">This market only — separate from Portfolio.</p>
+      </div>
+      <div class="block-row block-row--img-left">
+        <div class="screen-col">
+          <div class="screen"><div class="screen-viewport"><img src="screens/market-filled.png" alt="Filled positions tab on a market page" loading="lazy" /></div></div>
+          <p class="screen-cap"><strong>Filled</strong> — matched shares, live P&amp;L, and Exit</p>
+        </div>
+        <div class="prose">
+          <p class="hide-mobile">The Positions tab on a market page shows only <em>this</em> market — not your full account. Handy when you're actively trading one event and want Open, Filled, and Closed in one place.</p>
+          <div class="content-block">
+            <ol class="steps-compact">
+              <li><div><strong>Open</strong><span>Resting limit orders for this market only — cancel from here without opening Portfolio.</span></div></li>
+              <li><div><strong>Filled</strong><span>Matched shares with live P&amp;L. Tap <strong>Exit</strong> to sell before resolution.</span></div></li>
+              <li><div><strong>Closed</strong><span>Exited or settled legs — final result and P&amp;L for this market.</span></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO (combined) -->
+    <section class="doc-section enter" id="portfolio">
+      <div class="stack-tight">
+      <div class="section-head">
+        <h2 class="section-head__title">Portfolio</h2>
+        <p class="section-tagline">Everything you hold across all markets.</p>
+      </div>
+      <div class="block-row block-row--img-right">
+        <div class="prose">
+          <p class="hide-mobile">Portfolio is your account-wide view — total value, balance, and every position across all markets. Use the tabs below: Open positions, Active positions, Closed positions, and Activity.</p>
+          <div class="content-block">
+            <ol class="steps-compact">
+              <li><div><strong>Overview header</strong><span>Total portfolio value, all-time P&amp;L, available USDC balance, and any promo credit.</span></div></li>
+              <li><div><strong>Open positions</strong><span>Resting limit orders — USDC locked until fill or cancel.</span></div></li>
+              <li><div><strong>Active positions</strong><span>Matched shares still open — live value, % move since entry, and Exit on each row.</span></div></li>
+              <li><div><strong>Closed positions</strong><span>Final P&amp;L after exit or settlement, plus Activity for the full log.</span></div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="screen-col">
+          <div class="screen"><div class="screen-viewport"><img src="screens/portfolio-active.png" alt="Portfolio overview" loading="lazy" /></div></div>
+          <p class="screen-cap"><strong>Portfolio</strong> — overview and position tabs</p>
+        </div>
+      </div>
+      </div>
+
+      <div class="stack-tight">
+      <div class="section-head section-head--sub" id="portfolio-open">
+        <h3 class="section-head__title">Open positions</h3>
+        <p class="section-tagline">Resting limits — USDC locked until fill or cancel.</p>
+      </div>
+      <div class="block-row block-row--img-left">
+        <div class="screen-col">
+          <div class="screen"><div class="screen-viewport"><img src="screens/portfolio-open.png" alt="Open positions" loading="lazy" /></div></div>
+          <p class="screen-cap"><strong>Open positions</strong> — cancel one row or Cancel all</p>
+        </div>
+        <div class="prose">
+          <p class="hide-mobile">Limit orders that haven't filled yet sit here. The USDC for those orders is locked — it won't show as available balance until the order fills or you cancel.</p>
+          <div class="content-block">
+            <ol class="steps-compact">
+              <li><div><strong>Waiting to fill</strong><span>Price, side, and size shown per row. Order stays until matched or cancelled.</span></div></li>
+              <li><div><strong>Cancel one or all</strong><span>Tap cancel on a single row, or use <strong>Cancel all</strong> at the top to free locked USDC at once.</span></div></li>
+              <li><div><strong>Partial fills</strong><span>If part of your order matches, the filled portion moves to Active positions; the rest stays here.</span></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div class="stack-tight">
+      <div class="section-head section-head--sub" id="portfolio-active">
+        <h3 class="section-head__title">Active positions</h3>
+        <p class="section-tagline">Matched shares still open — green Yes, pink No.</p>
+      </div>
+      <div class="block-row block-row--img-right">
+        <div class="prose">
+          <p class="hide-mobile">When a limit fills or a market order completes, your shares land here immediately. Each row shows entry price, current value, and unrealized P&amp;L updated in real time.</p>
+          <div class="content-block">
+            <ol class="steps-compact">
+              <li><div><strong>Live P&amp;L</strong><span>Green when you're up, red when down — based on the current best price in the book.</span></div></li>
+              <li><div><strong>Exit anytime</strong><span>Sell before resolution to lock profit or cut losses. You don't have to wait for settlement.</span></div></li>
+              <li><div><strong>Tap a row</strong><span>Opens the market page so you can trade, view the book, or add to your position.</span></div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="screen-col">
+          <div class="screen"><div class="screen-viewport"><img src="screens/portfolio-active-positions.png" alt="Active positions in Portfolio" loading="lazy" /></div></div>
+          <p class="screen-cap"><strong>Active positions</strong> — live P&amp;L and Exit on each row</p>
+        </div>
+      </div>
+      </div>
+
+      <div class="stack-tight">
+      <div class="section-head section-head--sub" id="portfolio-closed">
+        <h3 class="section-head__title">Closed positions</h3>
+        <p class="section-tagline">Final P&amp;L after exit or settlement.</p>
+      </div>
+      <div class="block-row block-row--img-left">
+        <div class="screen-col">
+          <div class="screen"><div class="screen-viewport"><img src="screens/portfolio-closed.png" alt="Closed positions" loading="lazy" /></div></div>
+          <p class="screen-cap"><strong>Closed positions</strong> — settled and exited trades</p>
+        </div>
+        <div class="prose">
+          <p class="hide-mobile">After you exit early or a market resolves, the trade moves here with its final P&amp;L. Won and lost positions are listed together for easy review.</p>
+          <div class="content-block">
+            <ol class="steps-compact">
+              <li><div><strong>Won</strong><span>Winning shares pay out at full value — USDC lands in your wallet automatically.</span></div></li>
+              <li><div><strong>Lost</strong><span>Losing shares settle at zero — nothing more to pay.</span></div></li>
+              <li><div><strong>Early exit</strong><span>Sold before resolution? Final P&amp;L reflects the price you exited at.</span></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div class="stack-tight">
+      <div class="section-head section-head--sub" id="portfolio-activity">
+        <h3 class="section-head__title">Activity</h3>
+        <p class="section-tagline">Full history — deposits, trades, settlements.</p>
+      </div>
+      <div class="block-row block-row--img-right">
+        <div class="prose">
+          <p class="hide-mobile">A complete audit trail — every deposit, trade, exit, cancellation, and settlement. Grouped by market so you can expand one event and see all related actions.</p>
+          <div class="content-block">
+            <ol class="steps-compact">
+              <li><div><strong>Full timeline</strong><span>Deposits, buys, sells, cancels, and resolution payouts with timestamps.</span></div></li>
+              <li><div><strong>Grouped by market</strong><span>Each market shows an event count — tap to expand and see individual transactions.</span></div></li>
+              <li><div><strong>Reconcile P&amp;L</strong><span>Use alongside Closed positions to verify how a position played out from entry to exit.</span></div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="screen-col">
+          <div class="screen"><div class="screen-viewport"><img src="screens/portfolio-activity.png" alt="Activity feed" loading="lazy" /></div></div>
+          <p class="screen-cap"><strong>Activity</strong> — grouped by market, tap to expand</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- RESOLUTION -->
+    <section class="doc-section enter" id="resolution">
+      <div class="stack-tight">
+      <div class="section-head">
+        <h2 class="section-head__title">Resolution</h2>
+        <p class="section-tagline">Markets settle from official sources — not discretionary.</p>
+      </div>
+      <div class="prose">
+        <p class="hide-mobile">Markets settle automatically from official, pre-defined sources — league APIs, exchange feeds, and verified data providers. <span class="yeno-brand">YeNo</span> does not manually pick winners.</p>
+        <div class="content-block">
+          <ol class="steps-compact">
+            <li><div><strong>Win</strong><span>Winning shares pay out in USDC when the market resolves — credited to your wallet automatically.</span></div></li>
+            <li><div><strong>Lose</strong><span>Losing shares are worth nothing at settlement.</span></div></li>
+            <li><div><strong>Cancel / void</strong><span>If a market is cancelled, you get a full refund of your stake. You can also sell anytime before close to avoid waiting.</span></div></li>
+          </ol>
+        </div>
+        <div class="tip-box hide-mobile"><strong>Before you trade:</strong> Open the Resolution tab on any market page to see the exact settlement rules and data source for that question.</div>
+      </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="footer-upper">
+    <div class="footer-upper-inner">
+      <div class="footer-brand footer-col">
+        <a href="https://yeno.trade/" target="_blank" rel="noopener noreferrer"><img class="yeno-logo theme-logo" src="yeno-logo.svg" alt="YeNo" /></a>
+        <div class="footer-kgen"><span>from</span><img src="kgen.png" alt="KGen" /></div>
+      </div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <nav class="footer-links">
+          <a href="https://yeno.trade/" target="_blank" rel="noopener noreferrer">Home</a>
+          <a href="https://yeno.trade/about" target="_blank" rel="noopener noreferrer">About Us</a>
+          <a href="https://yeno.trade/howitworks" target="_blank" rel="noopener noreferrer">How it works</a>
+        </nav>
+      </div>
+      <div class="footer-col">
+        <h3>Resources</h3>
+        <nav class="footer-links">
+          <a href="https://yeno.trade/contact" target="_blank" rel="noopener noreferrer">Contact Us</a>
+          <a href="https://docs.yeno.trade/" target="_blank" rel="noopener noreferrer">Documentation</a>
+          <a href="https://yeno.trade/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+          <a href="https://yeno.trade/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+        </nav>
+      </div>
+      <div class="footer-col footer-social-col">
+        <h3>Join our socials</h3>
+        <div class="footer-social-row">
+          <a href="https://x.com/YeNoMarkets" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="https://discord.gg/PQEXkmyu3" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+          <a href="https://t.me/yenosocial" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+        </div>
+        <div class="footer-built"><span>Built on</span><img src="solana-sol-logo.svg" alt="" /><strong>Solana</strong></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var panelLimit = document.getElementById('panel-limit');
+  var panelMarket = document.getElementById('panel-market');
+  var infoLimit = document.getElementById('info-limit');
+  var infoMarket = document.getElementById('info-market');
+  var screenshot = document.getElementById('trade-screenshot');
+  var caption = document.getElementById('trade-caption');
+  var cmpLimit = document.querySelectorAll('.cmp-col-limit');
+  var cmpMarket = document.querySelectorAll('.cmp-col-market');
+
+  function setOrderType(type) {
+    var isLimit = type === 'limit';
+    document.querySelectorAll('#trade-demo .lm-tab').forEach(function (t) {
+      var on = t.getAttribute('data-order') === type;
+      t.classList.toggle('lm-on', on);
+      t.classList.toggle('lm-off', !on);
+    });
+    panelLimit.classList.toggle('hidden', !isLimit);
+    panelMarket.classList.toggle('hidden', isLimit);
+    infoLimit.classList.toggle('hidden', !isLimit);
+    infoMarket.classList.toggle('hidden', isLimit);
+    if (screenshot) {
+      screenshot.classList.add('is-fading');
+      setTimeout(function () {
+        screenshot.src = isLimit ? 'screens/trade-limit.png' : 'screens/trade-market.png';
+        screenshot.classList.remove('is-fading');
+      }, 100);
+    }
+    if (caption) caption.innerHTML = isLimit ? '<strong>Limit</strong> — price and quantity' : '<strong>Market</strong> — dollar amount';
+    cmpLimit.forEach(function (el) { el.classList.toggle('cmp-col-active', isLimit); });
+    cmpMarket.forEach(function (el) { el.classList.toggle('cmp-col-active-market', !isLimit); });
+  }
+
+  function setSide(side) {
+    document.querySelectorAll('#trade-demo .yn-tab').forEach(function (t) {
+      t.classList.toggle('yn-on', t.getAttribute('data-side') === side);
+    });
+    document.querySelectorAll('#trade-demo .buy-btn').forEach(function (btn) {
+      var yes = side === 'yes';
+      btn.textContent = yes ? 'Buy Yes' : 'Buy No';
+      btn.classList.toggle('buy-yes', yes);
+      btn.classList.toggle('buy-no', !yes);
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest('[data-order]');
+    if (o && o.closest('#trade-demo')) { setOrderType(o.getAttribute('data-order')); return; }
+    var s = e.target.closest('[data-side]');
+    if (s && s.closest('#trade-demo')) setSide(s.getAttribute('data-side'));
+  });
+  setOrderType('limit');
+  setSide('no');
+})();
+
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.enter').forEach(function (el) { el.classList.add('is-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('.enter').forEach(function (el) { io.observe(el); });
+  document.querySelector('.doc-hero').classList.add('is-in');
+
+  var navLinks = document.querySelectorAll('.doc-nav a, .mobile-nav a');
+  var sectionsMap = new Map();
+  navLinks.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) {
+      if (!sectionsMap.has(id)) sectionsMap.set(id, { el: el, links: [] });
+      sectionsMap.get(id).links.push(a);
+    }
+  });
+  var sections = Array.from(sectionsMap.values());
+  var navIo = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      navLinks.forEach(function (l) { l.classList.remove('is-active'); });
+      var match = sections.find(function (s) { return s.el === e.target; });
+      if (match) {
+        match.links.forEach(function (l) { l.classList.add('is-active'); });
+        var mobileLink = match.links.find(function (l) { return l.closest('.mobile-nav'); });
+        if (mobileLink) mobileLink.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(function (s) { navIo.observe(s.el); });
+})();
+
+(function () {
+  var brand = 'YeNo';
+  var suffix = '- Fastest prediction market';
+  var brandEl = document.getElementById('tv-tag-brand');
+  var el = document.getElementById('tv-tag-text');
+  var cursor = document.getElementById('tv-tag-cursor');
+  if (!brandEl || !el) return;
+
+  function finish() {
+    brandEl.textContent = brand;
+    el.textContent = suffix;
+    if (cursor) cursor.style.display = 'none';
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    finish();
+    return;
+  }
+
+  var i = 0;
+  var total = brand.length + suffix.length;
+  function typeNext() {
+    if (i <= brand.length) {
+      brandEl.textContent = brand.slice(0, i);
+      el.textContent = '';
+    } else {
+      brandEl.textContent = brand;
+      el.textContent = suffix.slice(0, i - brand.length);
+    }
+    if (i < total) {
+      i += 1;
+      setTimeout(typeNext, i <= 5 ? 90 : 52);
+    } else if (cursor) {
+      cursor.classList.add('is-done');
+    }
+  }
+  typeNext();
+})();
+
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  var logos = document.querySelectorAll('.theme-logo');
+  var LOGO_LIGHT = 'yeno-logo.svg';
+  var LOGO_DARK = 'yeno-logo-white.svg';
+
+  function isDark() { return root.getAttribute('data-theme') === 'dark'; }
+
+  function updateLogos() {
+    var src = isDark() ? LOGO_DARK : LOGO_LIGHT;
+    logos.forEach(function (img) { img.src = src; });
+  }
+
+  function updateToggle() {
+    if (!btn) return;
+    btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.title = isDark() ? 'Light mode' : 'Dark mode';
+  }
+
+  function setTheme(theme) {
+    if (theme === 'dark') root.setAttribute('data-theme', 'dark');
+    else root.removeAttribute('data-theme');
+    localStorage.setItem('yeno-guide-theme', theme === 'dark' ? 'dark' : 'light');
+    updateLogos();
+    updateToggle();
+  }
+
+  updateLogos();
+  updateToggle();
+
+  if (btn) {
+    btn.addEventListener('click', function () {
+      setTheme(isDark() ? 'light' : 'dark');
+    });
+  }
+})();
+</script>
+</body>
+</html>
