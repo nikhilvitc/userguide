@@ -392,6 +392,17 @@
       overflow: hidden;
       background: #fff;
     }
+    .screen--wide {
+      width: 100%;
+      max-width: 420px;
+      padding: 0;
+      background: transparent;
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, .12);
+    }
+    .screen--wide::before,
+    .screen--wide::after { display: none; }
+    .screen--wide .screen-viewport { border-radius: 12px; border: 1px solid var(--border); }
     .screen img {
       width: 100%;
       height: auto;
@@ -412,6 +423,35 @@
     .screen-cap strong {
       color: var(--text);
       font-weight: 600;
+    }
+    .screen-viewport--annotated {
+      position: relative;
+    }
+    .screen-hotspot {
+      position: absolute;
+      left: 50%;
+      bottom: 11%;
+      transform: translateX(-50%);
+      width: 118px;
+      height: 40px;
+      border: 2px solid var(--green);
+      border-radius: 10px;
+      box-shadow: 0 0 0 3px rgba(45, 157, 120, .22);
+      pointer-events: none;
+    }
+    .screen-hotspot::after {
+      content: 'Load more';
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 8px);
+      transform: translateX(-50%);
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--green);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
     }
 
     .doc-section {
@@ -641,10 +681,13 @@
     .footer-built img { height: 15px; }
     .footer-built strong { color: var(--text); font-weight: 600; }
 
+    .show-mobile-only { display: none; }
+
     @media (max-width: 860px) {
       /* Mobile layout — loaded last so it overrides desktop spacing above */
       body { overflow-x: clip; }
       .hide-mobile { display: none !important; }
+      .show-mobile-only { display: block !important; }
       .enter { opacity: 1 !important; transform: none !important; transition: none !important; }
 
       .doc-hero { margin-bottom: 12px !important; padding-bottom: 12px !important; }
@@ -1021,12 +1064,14 @@
               <li><div><strong>Filter by category</strong><span>Trending, FIFA, Crypto, Football, and more. Markets with a <strong>LIVE</strong> badge are in progress right now.</span></div></li>
               <li><div><strong>Read the card</strong><span>Yes and No prices show current odds. Payout previews (e.g. $100 → $179) help you gauge upside before you tap in.</span></div></li>
               <li><div><strong>Use the bottom bar</strong><span><strong>Home</strong> for discovery, <strong>Live</strong> for in-play events, <strong>Up/Down</strong> for short-term markets, <strong>Portfolio</strong> for your positions.</span></div></li>
+              <li><div><strong>Load more</strong><span>At the bottom of the feed, tap <strong>Load more</strong> to reveal the next batch of markets (e.g. 15 of 50 shown).</span></div></li>
             </ol>
           </div>
         </div>
         <div class="screen-col">
-          <div class="screen"><div class="screen-viewport"><img src="screens/home2.png" alt="Home feed" loading="lazy" /></div></div>
-          <p class="screen-cap"><strong>Home</strong> — categories, trending banner, Yes/No prices</p>
+          <div class="screen screen--wide hide-mobile"><div class="screen-viewport screen-viewport--annotated"><img src="screens/home-feed-load-more.png" alt="Home feed with Load more button" loading="lazy" /><span class="screen-hotspot" aria-hidden="true"></span></div></div>
+          <div class="screen show-mobile-only"><div class="screen-viewport"><img src="screens/home2.png" alt="Home feed" loading="lazy" /></div></div>
+          <p class="screen-cap"><strong>Home</strong> — categories, trending banner, <strong>Load more</strong> at the bottom</p>
         </div>
       </div>
       </div>
@@ -1094,7 +1139,7 @@
               <div class="shares-sub">12 shares @ avg $0.67</div>
               <div class="track"><div class="track-fill"></div><div class="track-thumb"></div></div>
               <div class="track-range"><span>$2</span><span>$22 max</span></div>
-              <div class="quick-row"><div class="q-btn">$2</div><div class="q-btn">$20</div><div class="q-btn">Max</div></div>
+              <div class="quick-row"><div class="q-btn">+2</div><div class="q-btn">+20</div><div class="q-btn">Max</div></div>
               <div class="win-row"><span class="win-lbl">You Win</span><span class="win-val">$12.00 <span class="win-badge">+50%</span></span></div>
               <div class="buy-btn buy-no">Buy No</div>
               <div class="fee-line">Fee: $0.40 · Terms of Service apply</div>
